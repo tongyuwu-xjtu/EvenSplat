@@ -3,15 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EvenSplat</title>
+  <title>EvenSplat · ICLR 2027</title>
+  <meta name="description" content="EvenSplat jointly learns image decomposition and Gaussian illumination to recover scene appearance under uneven light.">
   <link rel="stylesheet" href="static/css/style.css">
+  <style>
+    .hero { padding-bottom: 32px; }
+    .hero h1 { margin-bottom: 20px; text-wrap: balance; }
+    .authors span { white-space: nowrap; }
+    #film .player { position: relative; width: min(100%, 900px); margin: 0 auto; }
+    #film .talk { display: block; width: 100%; height: auto; }
+    #film .room { pointer-events: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    .bibtex { white-space: pre-wrap; overflow-wrap: anywhere; }
+    @media (max-width: 560px) {
+      .hero-links { gap: 5px; font-size: 13px; }
+      .hero-links .pill { padding: 0 9px; }
+    }
+  </style>
 </head>
 <body>
 <main>
   <header class="hero">
     <div class="container hero-center">
       <h1>EvenSplat: Coupled 2D–3D Decomposition for Gaussian Splatting under Exposure and Illumination Variation</h1>
-      <!-- <p class="venue">arXiv 2026</p> -->
+      <p class="venue">ICLR 2027</p>
       <p class="authors">
         <span>Tongyu Wu<sup>1,*</sup></span>,
         <span>Jacob Edwards<sup>2,*</sup></span>,
@@ -32,16 +46,50 @@
         (<a href="mailto:Cheng.C.Wang@uea.ac.uk">Cheng.C.Wang@uea.ac.uk</a>)
       </p>
       <div class="hero-links">
-        <!-- <a class="pill" href="paper/paper.pdf">Paper</a> -->
-        <a class="pill"
-        href="https://arxiv.org/abs/2610.01876"
-        target="_blank"
-        rel="noopener noreferrer">arXiv</a>
-        <span class="pill muted">Code · Releasing Soon</span>
-        <span class="pill muted">Data · Releasing Soon</span>
+        <a class="pill" href="https://arxiv.org/abs/2610.01876" target="_blank" rel="noopener noreferrer">Paper</a>
+        <span class="pill muted" aria-disabled="true" title="Code will be released later">Code</span>
+        <span class="pill muted" aria-disabled="true" title="Dataset will be released later">Dataset</span>
+        <span class="pill muted" aria-disabled="true" title="Poster is not available yet">Poster</span>
+        <a class="pill" href="#bibtex-section">BibTeX</a>
       </div>
     </div>
   </header>
+  <section id="film" aria-label="Narrative video">
+    <div class="container">
+      <div class="player">
+        <video class="talk" controls playsinline preload="metadata" width="1920" height="1080"
+             poster="static/images/EvenSplat-cover.jpg" aria-label="EvenSplat with English narration and captions">
+        <source src="static/videos/EvenSplat.mp4" type="video/mp4">
+        </video>
+        <video class="room" src="static/videos/Room.mp4" hidden muted playsinline
+               preload="none" tabindex="-1" aria-hidden="true"></video>
+      </div>
+    </div>
+    <script>
+      (() => {
+        const film = document.querySelector('#film .talk');
+        const room = document.querySelector('#film .room');
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+        const observer = new IntersectionObserver(entries => {
+          if (!entries.some(entry => entry.isIntersecting)) return;
+          observer.disconnect();
+          if (film.paused && !film.currentTime) room.play().catch(stop);
+        });
+        function stop() {
+          observer.disconnect();
+          room.hidden = true;
+          room.pause();
+        }
+        room.addEventListener('playing', () => {
+          if (film.paused && !film.currentTime) room.hidden = false;
+          else stop();
+        });
+        for (const event of ['play', 'seeking']) film.addEventListener(event, stop);
+        for (const event of ['ended', 'error']) room.addEventListener(event, stop);
+        observer.observe(film);
+      })();
+    </script>
+  </section>
   <section class="section intro-section" id="abstract-section">
     <div class="container abstract-container">
       <h2 class="abstract-title" id="abstract-title">Abstract</h2>
@@ -189,7 +237,7 @@
         </div>
       </div>
       <div class="scroll-hint">← drag / mouse wheel / trackpad →</div>
-      <p class="video-caption below-video-text" id="novel-text">Novel view synthesis (NVS) results under challenging lighting conditions, including cross-view exposure variation (CEV), spatial illumination variation (SIV), and high-contrast illumination (HCI). <em>Up</em>: 3D Gaussian Splatting. <em>Bottom</em>: Our proposed EvenSplat.</p>
+      <p class="video-caption below-video-text" id="novel-text">Novel view synthesis (NVS) results under challenging lighting conditions, including cross-view exposure variation (CEV), spatial illumination variation (SIV), and high-contrast illumination (HCI). The top row shows 3D Gaussian Splatting. The bottom row shows EvenSplat.</p>
     </div>
   </section>
 
@@ -198,9 +246,10 @@
       <h2 id="method-title">Method</h2>
       <img class="paper-figure compact-figure" id="method-image" src="static/images/method.jpg" alt="EvenSplat method overview">
       <p class="section-intro below-image-text" id="method-text">
-        EvenSplat couples image-space decomposition with Gaussian-level illumination. Illumination
-        alignment and image recombination connect the branches. CRN and ILEC absorb global and spatial
-        training-image residuals. Base appearance is distinguished from the observation-fitting path.
+        EvenSplat uses Retinex to separate appearance from lighting in each training photo.
+        The shared 3D scene estimates lighting from the same viewpoint. We compare these estimates
+        and combine the photo’s appearance with the scene’s lighting to reconstruct the photo.
+        Both errors guide both branches during training. New views use only the 3D model.
       </p>
     </div>
   </section>
@@ -228,19 +277,27 @@
     </div>
   </section>
 
-  <!-- <section class="section compact-section" id="bibtex-section">
+  <section class="section compact-section" id="bibtex-section">
     <div class="container text-container">
       <h2 id="bibtex-title">BibTeX</h2>
-      <pre class="bibtex">@article{evensplat2026,
-  title={EvenSplat},
-  author={Author Name and Author Name and Author Name},
-  year={2026}
+      <pre class="bibtex">@inproceedings{wu2027evensplat,
+  title     = {{EvenSplat}: Coupled {2D}--{3D} Decomposition for Gaussian Splatting under Exposure and Illumination Variation},
+  author    = {Wu, Tongyu and Edwards, Jacob and Cui, Ziteng and Jiang, Caigui and Wang, Cheng},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027}
 }</pre>
     </div>
-  </section> -->
+  </section>
 
 
 </main>
 <script src="static/js/site.js"></script>
+<script>
+  // Keep the six original scene numbers and controls.
+  const strip = document.getElementById('comparisonViewport');
+  const piano = strip.querySelector('[data-scene="scene4"]');
+  strip.scrollLeft = piano.offsetLeft - strip.querySelector('.scene-column').offsetLeft
+    - (strip.clientWidth - piano.offsetWidth) / 2;
+</script>
 </body>
 </html>
