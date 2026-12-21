@@ -6,26 +6,13 @@
   <title>EvenSplat · ICLR 2027</title>
   <meta name="description" content="EvenSplat jointly learns image decomposition and Gaussian illumination to recover scene appearance under uneven light.">
   <link rel="stylesheet" href="static/css/style.css">
-  <style>
-    .hero { padding-bottom: 32px; }
-    .hero h1 { margin-bottom: 20px; text-wrap: balance; }
-    .authors span { white-space: nowrap; }
-    #film .player { position: relative; width: min(100%, 900px); margin: 0 auto; }
-    #film .talk { display: block; width: 100%; height: auto; }
-    #film .room { pointer-events: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-    .bibtex { white-space: pre-wrap; overflow-wrap: anywhere; }
-    @media (max-width: 560px) {
-      .hero-links { gap: 5px; font-size: 13px; }
-      .hero-links .pill { padding: 0 9px; }
-    }
-  </style>
 </head>
 <body>
 <main>
   <header class="hero">
     <div class="container hero-center">
-      <h1>EvenSplat: Coupled 2D–3D Decomposition for Gaussian Splatting under Exposure and Illumination Variation</h1>
       <p class="venue">ICLR 2027</p>
+      <h1><span class="brand"><svg aria-hidden="true" viewBox="0 0 68 68" fill="none" stroke="currentColor" stroke-width="2.2"><ellipse cx="34" cy="34" rx="30" ry="12" transform="rotate(-70 34 34)"/><ellipse cx="34" cy="34" rx="30" ry="12" transform="rotate(-47 34 34)"/><ellipse cx="34" cy="34" rx="30" ry="12" transform="rotate(-24 34 34)"/><ellipse cx="34" cy="34" rx="30" ry="12" transform="rotate(-1 34 34)"/><ellipse cx="34" cy="34" rx="30" ry="12" transform="rotate(22 34 34)"/></svg>EvenSplat</span> <span class="topic">Coupled 2D–3D Decomposition for Gaussian Splatting under Exposure and Illumination Variation</span></h1>
       <p class="authors">
         <span>Tongyu Wu<sup>1,*</sup></span>,
         <span>Jacob Edwards<sup>2,*</sup></span>,
@@ -35,9 +22,9 @@
       </p>
 
       <p class="affiliation">
-        <sup>1</sup>Xi'an Jiaotong University &nbsp;&nbsp;
-        <sup>2</sup>University of East Anglia &nbsp;&nbsp;
-        <sup>3</sup>University of Tokyo
+        <span><sup>1</sup>Xi'an Jiaotong University</span>
+        <span><sup>2</sup>University of East Anglia</span>
+        <span><sup>3</sup>University of Tokyo</span>
       </p>
 
       <p class="author-note">
@@ -46,11 +33,11 @@
         (<a href="mailto:Cheng.C.Wang@uea.ac.uk">Cheng.C.Wang@uea.ac.uk</a>)
       </p>
       <div class="hero-links">
-        <a class="pill" href="https://arxiv.org/abs/2610.01876" target="_blank" rel="noopener noreferrer">Paper</a>
-        <span class="pill muted" aria-disabled="true" title="Code will be released later">Code</span>
-        <span class="pill muted" aria-disabled="true" title="Dataset will be released later">Dataset</span>
-        <span class="pill muted" aria-disabled="true" title="Poster is not available yet">Poster</span>
-        <a class="pill" href="#bibtex-section">BibTeX</a>
+        <a class="pill" href="https://arxiv.org/abs/2610.01876" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M9 12h6 M9 16h5"/></svg>Paper</a>
+        <span class="pill muted" aria-disabled="true" title="Code will be released later"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l-5 5 5 5 M17 7l5 5-5 5 M14 4l-4 16"/></svg>Code</span>
+        <span class="pill muted" aria-disabled="true" title="Dataset will be released later"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6 M4 12a8 3 0 0 0 16 0"/></svg>Dataset</span>
+        <span class="pill muted" aria-disabled="true" title="Poster is not available yet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3z M12 17v4 M8 21h8 M7 9h4 M7 12h9"/></svg>Poster</span>
+        <a class="pill" href="#bibtex-section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H7Q5 4 5 7v2q0 3-3 3 3 0 3 3v2q0 3 2 3h2 M15 4h2q2 0 2 3v2q0 3 3 3-3 0-3 3v2q0 3-2 3h-2"/></svg>BibTeX</a>
       </div>
     </div>
   </header>
@@ -61,34 +48,8 @@
              poster="static/images/EvenSplat-cover.jpg" aria-label="EvenSplat with English narration and captions">
         <source src="static/videos/EvenSplat.mp4" type="video/mp4">
         </video>
-        <video class="room" src="static/videos/Room.mp4" hidden muted playsinline
-               preload="none" tabindex="-1" aria-hidden="true"></video>
       </div>
     </div>
-    <script>
-      (() => {
-        const film = document.querySelector('#film .talk');
-        const room = document.querySelector('#film .room');
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-        const observer = new IntersectionObserver(entries => {
-          if (!entries.some(entry => entry.isIntersecting)) return;
-          observer.disconnect();
-          if (film.paused && !film.currentTime) room.play().catch(stop);
-        });
-        function stop() {
-          observer.disconnect();
-          room.hidden = true;
-          room.pause();
-        }
-        room.addEventListener('playing', () => {
-          if (film.paused && !film.currentTime) room.hidden = false;
-          else stop();
-        });
-        for (const event of ['play', 'seeking']) film.addEventListener(event, stop);
-        for (const event of ['ended', 'error']) room.addEventListener(event, stop);
-        observer.observe(film);
-      })();
-    </script>
   </section>
   <section class="section intro-section" id="abstract-section">
     <div class="container abstract-container">
