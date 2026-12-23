@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+build/
+dist/
+results/
+datasets/*
+!examples/datasets/
+*.pt
+*.pth
+*.ckpt
+*.ply
+*.log
+.env
+.venv/
